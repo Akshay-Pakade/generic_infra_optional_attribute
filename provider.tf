@@ -5,9 +5,15 @@ terraform {
       version = "~> 4.47.0"
     }
   }
+backend "azurerm" {
+    resource_group_name  = "test-rg"
+    storage_account_name = "teststoragepipelinean"
+    container_name       = "akscontainer"
+    key                  = "prod.terraform.tfstate"
+  }
 }
 
 provider "azurerm" {
   features {}
-  subscription_id = "4a56d5b3-94c0-47a0-ab55-850ee42f58bd"
+  subscription_id = "06f4c176-e41e-424a-bfc2-cb4b3a4e5fe5"
 }
